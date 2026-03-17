@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+{% extends 'adminindex.html' %}
+{% block body %}
+<form action="/myapp/view_student_post/#vi" method="post">
+    {% csrf_token %}
+<table class="table table-bordered">
+  <tr>
+    <td><label for="textfield"></label>
+      <input type="text" name="textfield" class="form-control" id="textfield" required/></td>
+    <td><input type="submit" name="button" id="button" class="btn btn-primary" value="Search" /></td>
+  </tr>
+</table>
+<table class="table table-bordered">
+  <tr>
+    <th scope="col">sl no</th>
+    <th scope="col">Name/Photo</th>
+    <th scope="col">Email</th>
+    <th scope="col">Address</th>
+    <th scope="col">Gender</th>
+    <th scope="col">Parent name</th>
+    <th scope="col">Parent Mail</th>
+    <th scope="col">Parent Phone</th>
+    <th scope="col">Student Chat</th>
+    <th scope="col">Parent Chat</th>
+    <th scope="col"></th>
+    <th scope="col"></th>
+  </tr>
+    {% for i in data1 %}
+  <tr>
+  <td>{{ forloop.counter }}</td>
+    <td>{{ i.name }}<br><img src="{{i.photo}}" width="100" height="100"></td>
+    <td>{{ i.email }}</td>
+    <td>{{ i.place }}<br>{{ i.pin }}<br>{{ i.post }}&nbsp;</td>
+    <td>{{ i.gender }}</td>
+    <td>{{ i.parent_name }}&nbsp;</td>
+    <td>{{ i.parent_email }}&nbsp;</td>
+    <td>{{ i.parent_phone }}&nbsp;</td>
+    <td><p><a href="/myapp/chat1/{{ i.lid }}" class="btn btn-outline-primary">Student Chat</a></p>
+    <td><p><a href="/myapp/p_chat1/{{ i.pid }}" class="btn btn-outline-primary">Parent Chat</a></p>
+
+{#      <td><a href="/myapp/chat_with_user/{{ i.LOGIN.id }}/student" class="btn btn-secondary">Student Chat</a></td>#}
+{#    <td><a href="/myapp/chat_with_user/{{ i.LOGIN.id }}/parent" class="btn btn-secondary">Parent Chat</a></td>#}
+
+    <td><p><a href="/myapp/edit_student_get/{{ i.id }}#vi">Edit</a></p>
+    <td><p><a href="/myapp/delete_student_get/{{ i.id }}#vi">Delete</a></p>
+  </tr>
+    {% endfor %}
+</table>
+
+</form>
+{% endblock %}
+</body>
+</html>

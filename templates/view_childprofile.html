@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="/myapp/view_childprofile_post/" method="post">
+    {% csrf_token %}
+<table width="200" border="1">
+<input type="text" name="search">
+<input type="submit" value="search">
+  <tr>
+      <th scope="col">Sl no</th>
+    <th scope="col">Student name</th>
+    <th scope="col">photo</th>
+    <th scope="col">dob</th>
+    <th scope="col">Pin</th>
+    <th scope="col">Course</th>
+    <th scope="col">Email</th>
+    <th scope="col">Post</th>
+    <th scope="col">Place</th>
+    <th scope="col">Gender</th>
+    <th scope="col">Parent name</th>
+    <th scope="col">Parent phone</th>
+    <th scope="col">parent email</th>
+  </tr>
+    {% for i in data %}
+  <tr>
+  <td>{{ forloop.counter }}</td>
+    <td>{{ i.name }}</td>
+    <td>{{ i.photo }}</td>
+    <td>{{ i.dob }}</td>
+    <td>{{ i.pin }}</td>
+    <td>{{ i.course }}</td>
+    <td>{{ i.email }}&nbsp;</td>
+    <td>{{ i.post }}</td>
+    <td>{{ i.place }}&nbsp;</td>
+    <td>{{ i.gender }}&nbsp;</td>
+    <td>{{ i.parent_name }}&nbsp;</td>
+    <td>{{ i.parent_phone }}&nbsp;</td>
+    <td>{{ i.parent_email }}</td>
+  </tr>
+    {% endfor %}
+</table>
+</form>
+</body>
+</html>

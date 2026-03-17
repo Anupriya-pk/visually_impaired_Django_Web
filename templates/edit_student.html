@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'adminindex.html' %}
+{% block body %}
+<body>
+<form action="/myapp/edit_student_post/#vi" method="post" enctype="multipart/form-data">
+    <table class="table table-bordered">
+    {% csrf_token %}
+              <input type="hidden" name="id" value="{{ data.id }}"/>
+
+  <tr>
+    <th scope="row">Student name</th>
+    <td><label for="textfield"></label>
+              <input type="text" name="textfield" id="textfield" class="form-control" value="{{data.name}}" required pattern="[a-z A-Z]*"/></td>
+
+  </tr>
+  <tr>
+    <th scope="row">Photo</th>
+    <td><img src="{{ data.photo }}" width="90" height="90">
+      <input type="file" name="textfield2" id="textfield2" class="form-control"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Email</th>
+    <td><label for="textfield3"></label>
+      <input type="text" name="textfield3" value="{{ data.email }}" id="textfield" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <th scope="row">Place</th>
+    <td><label for="textfield4"></label>
+      <input type="text" name="textfield4" value="{{ data.place }}" id="textfield4" class="form-control" required pattern="[a-z A-Z]*"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Pin</th>
+    <td><label for="textfield5"></label>
+      <input type="text" name="textfield5" value="{{ data.pin }}" id="textfield5" class="form-control" required pattern="[0-9]{6}" maxlength="6"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Post</th>
+    <td><label for="textfield6"></label>
+      <input type="text" name="textfield6" value="{{ data.post }}" id="textfield6" class="form-control" required pattern="[a-z A-Z]*"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Gender</th>
+    <td><p>
+      <label>
+        <input type="radio" name="RadioGroup1" {% if data.gender == "male" %}checked{% endif %} value="male" id="RadioGroup1_0" />
+        male</label>
+      <br />
+      <label>
+        <input type="radio" name="RadioGroup1" {% if data.gender == "female" %}checked{% endif %} value="female"  id="RadioGroup1_1" />
+        female</label>
+      <br />
+    </p></td>
+  </tr>
+    <tr>
+    <th scope="row">DOB</th>
+    <td><label for="dateField"></label>
+      <input type="date" name="dateField" value="{{ data.dob | date:'Y-m-d' }}" id="dateField" class="form-control"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Parent name</th>
+    <td><label for="textfield7"></label>
+      <input type="text" name="textfield7" value="{{ data.parent_name }}" id="textfield7" class="form-control" required pattern="[a-z A-Z]*"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Parent email</th>
+    <td><label for="textfield8"></label>
+      <input type="email" name="textfield8" value="{{ data.parent_email }}" id="textfield8" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <th scope="row">Parent phone</th>
+    <td><label for="textfield9"></label>
+      <input type="text" name="textfield9" value="{{ data.parent_phone }}" id="textfield9" class="form-control" required pattern="[0-9]{10}" maxlength="10"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Course</th>
+    <td><label for="select"></label>
+       <select name="select" id="select" class="form-control">
+          {% for i in data1 %}
+          <option value="{{ i.id }}" {% if i.id == data.COURSE.id %} selected{% endif %}>{{ i.course_name }}</option>
+              {% endfor %}
+
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th scope="row">&nbsp;</th>
+    <td><input type="submit" name="button" id="button" class="btn btn-primary" style="height: 40px" value="EDIT
+    " /></td>
+  </tr>
+</table>
+</form>
+</body>
+{% endblock %}
+</html>

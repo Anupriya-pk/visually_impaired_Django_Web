@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+{% extends 'adminindex.html' %}
+{% block body %}
+<form action="/myapp/add_student_post/" method="post" enctype="multipart/form-data">
+    <table class="table table-bordered">
+    {% csrf_token %}
+  <tr>
+    <th scope="row">Student Name</th>
+    <td><label for="textfield"></label>
+      <input type="text" name="textfield" id="textfield" required class="form-control" pattern="[a-z A-Z]*"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Photo</th>
+    <td><label for="fileField"></label>
+      <input type="file" name="fileField" id="fileField" required class="form-control"/></td>
+  </tr>
+    <tr>
+    <th scope="row">DOB</th>
+    <td><label for="dateField"></label>
+      <input type="date" name="dateField" id="dateField" required class="form-control"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Email</th>
+    <td><label for="textfield3"></label>
+      <input type="email" name="textfield3" id="textfield3" required class="form-control"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Place</th>
+    <td><label for="textfield4"></label>
+      <input type="text" name="textfield4" id="textfield4" required class="form-control" pattern="[a-z A-Z]*"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Pin</th>
+    <td><label for="textfield5"></label>
+      <input type="text" name="textfield5" id="textfield5" required class="form-control" pattern="[0-9]{6}" maxlength="6"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Post</th>
+    <td><label for="textfield6"></label>
+      <input type="text" name="textfield6" id="textfield6" required class="form-control" pattern="[a-z A-Z]*"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Gender</th>
+    <td><p>
+      <label>
+        <input type="radio" name="RadioGroup1" value="male" id="RadioGroup1_0" />
+        Male</label>
+      <br />
+      <label>
+        <input type="radio" name="RadioGroup1" value="female" id="RadioGroup1_1" />
+        Female</label>
+      <br />
+    </p></td>
+  </tr>
+  <tr>
+    <th scope="row">Parent name</th>
+    <td><label for="textfield7"></label>
+      <input type="text" name="textfield7" id="textfield7" class="form-control" required pattern="[a-z A-Z]*"/></td>
+  </tr>
+  <tr>
+    <th scope="row">Parent email</th>
+    <td><label for="textfield8"></label>
+      <input type="email" name="textfield8" id="textfield8" class="form-control" required /></td>
+  </tr>
+  <tr>
+    <th scope="row">Parent phone</th>
+    <td><label for="textfield9"></label>
+      <input type="text" name="textfield9" id="textfield9" class="form-control" required pattern="[0-9]{10}" maxlength="10"/></td>
+  </tr>
+ <tr>
+    <th scope="row">Course name</th>
+    <td><label for="select"></label>
+      <select name="select" id="select" class="form-control">
+          {% for i in data %}
+
+          <option value="{{ i.id }}">{{ i.course_name }}</option>
+              {% endfor %}
+
+      </select>
+
+    </td>
+  </tr>
+  <tr>
+  <tr>
+    <th scope="row">&nbsp;</th>
+    <td><input type="submit" name="button" id="button" class="btn btn-primary" value="ADD" /></td>
+  </tr>
+</table>
+</form>
+{% endblock %}
+</body>
+</html>
